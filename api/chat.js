@@ -89,7 +89,7 @@ RESPONSE STYLE RULES:
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-      model: 'llama3-70b-8192',
+      model: 'openai/gpt-oss-20b',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message || 'hello' }
@@ -98,14 +98,16 @@ RESPONSE STYLE RULES:
         temperature: 0.3
       })
     });
-    const data = await groqResponse.json();
+      const data = await groqResponse.json();
     if (data.error) {
       const msg = data.error.code === 'rate_limit_exceeded'
         ? 'SONE is busy — please wait a moment and try again.'
         : 'Error: ' + data.error.message;
       return res.status(200).json({ reply: msg });
     }
-   const reply = data.choices?.[0]?.message?.content || 'No response from AI.';
+    const reply = data.choices?.[0]?.message?.content
+      || data.choices?.[0]?.message?.reasoning
+      || 'No response from AI.';
     res.status(200).json({ reply });
   } catch (err) {
     res.status(200).json({ reply: 'Error: ' + err.message });
