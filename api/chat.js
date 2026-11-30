@@ -82,7 +82,7 @@ RESPONSE STYLE RULES:
 - The tip must be different from the 3 numbered suggestions above it
 - Keep total response under 80 words`;
 
-    const groqResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+     const groqResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
@@ -94,11 +94,17 @@ RESPONSE STYLE RULES:
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message || 'hello' }
         ],
-        max_tokens: 400,
+        max_tokens: 300,
         temperature: 0.3
       })
     });
     const data = await groqResponse.json();
+    if (data.error) {
+      const msg = data.error.code === 'rate_limit_exceeded'
+        ? 'SONE is busy — please wait a moment and try again.'
+        : 'Error: ' + data.error.message;
+      return res.status(200).json({ reply: msg });
+    }
     const reply = data.choices?.[0]?.message?.content || 'No response from AI.';
     res.status(200).json({ reply });
   } catch (err) {
