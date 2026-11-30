@@ -94,7 +94,7 @@ RESPONSE STYLE RULES:
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message || 'hello' }
         ],
-        max_tokens: 300,
+        max_tokens: 400,
         temperature: 0.3
       })
     });
