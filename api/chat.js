@@ -105,7 +105,7 @@ RESPONSE STYLE RULES:
         : 'Error: ' + data.error.message;
       return res.status(200).json({ reply: msg });
     }
-    const reply = data.choices?.[0]?.message?.content || 'No response from AI.';
+   const reply = data.choices?.[0]?.message?.content || JSON.stringify(data);
     res.status(200).json({ reply });
   } catch (err) {
     res.status(200).json({ reply: 'Error: ' + err.message });
