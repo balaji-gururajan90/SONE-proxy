@@ -92,6 +92,11 @@ CURRENT SIMULATOR STATE:
 - Zero-collision probability exp(-d/λ): ${transportRatio != null ? transportRatio.toFixed(3) : 'unknown'}
 - Film composition: ${filmComp}
 - Simulation running: ${isRunning ? 'yes' : 'no'}
+- Sim deposition rate: ${simRate ?? 'unknown'} sim units/s
+- Physical deposition rate: ${physRate ?? 'unknown'} nm/min
+- Max sputter yield: ${maxYield ?? 'unknown'} atoms/ion
+- Avg deposition rate: ${avgRate ?? 'unknown'} sim units/s
+- Center film thickness: ${centerThickness ?? 'unknown'} nm
 
 PHYSICS KNOWLEDGE:
 
