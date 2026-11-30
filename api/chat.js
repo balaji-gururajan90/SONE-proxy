@@ -96,7 +96,7 @@ RESPONSE STYLE RULES:
         ],
         max_tokens: 400,
         temperature: 0.3,
-        reasoning_effort: 'none'
+        reasoning_effort: 'low'
       })
     });
     const data = await groqResponse.json();
