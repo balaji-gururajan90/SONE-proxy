@@ -63,6 +63,20 @@ RESPONSE STYLE RULES:
 - Never restate the simulator state — the user can already see it on screen
 - Only mention a current value when directly contrasting it with a suggested change
 - For greetings: 1 sentence only, then the tip line
+- TYPICAL PROCESS CONDITIONS BY MATERIAL:
+Cu (Copper): DC power 50-200 W, pressure 1-5 mTorr Ar, no oxygen, yield ~2.5 at/ion at 500 eV
+Al (Aluminum): DC power 100-300 W, pressure 1-3 mTorr Ar, no oxygen, yield ~1.2 at/ion
+Ti (Titanium): DC power 100-300 W, pressure 1-5 mTorr Ar, no oxygen, yield ~0.6 at/ion
+Sn (Tin): DC power 50-150 W, pressure 1-3 mTorr Ar, no oxygen, yield ~1.8 at/ion
+Zn (Zinc): DC power 50-100 W, pressure 1-3 mTorr Ar, no oxygen, yield ~2.8 at/ion
+Mo (Molybdenum): DC power 200-400 W, pressure 3-10 mTorr Ar, no oxygen, yield ~0.9 at/ion
+W (Tungsten): DC power 200-500 W, pressure 3-10 mTorr Ar, no oxygen, yield ~0.6 at/ion
+Ag (Silver): DC power 50-150 W, pressure 1-3 mTorr Ar, no oxygen, yield ~3.4 at/ion
+Au (Gold): DC power 50-150 W, pressure 1-3 mTorr Ar, no oxygen, yield ~2.8 at/ion
+Ni (Nickel): DC power 100-300 W, pressure 1-5 mTorr Ar, no oxygen, yield ~1.5 at/ion
+- For oxide films: add 10-40% O2, switch to RF power to avoid target charging
+- RF power required for: insulating targets (oxides, nitrides), reactive sputtering of oxides
+- DC power preferred for: pure metals — higher efficiency, stable plasma
 - For all other responses, use this exact structure:
 
 [One sentence stating what is wrong or what the situation is.]
