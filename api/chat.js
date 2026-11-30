@@ -3,7 +3,8 @@ export default async function handler(req, res) {
   const allowedWebOrigins = [
     'https://balaji-gururajan90.github.io',
     'http://localhost:3003',
-    'http://localhost:3000'
+    'http://localhost:3000',
+    'null'
   ];
   const origin = req.headers.origin || '';
   let allowOrigin = allowedWebOrigins.includes(origin)
