@@ -176,6 +176,11 @@ SputterOne reports exp(-d/lambda) as a zero-collision diagnostic.
 Increasing pressure decreases MFP and increases gas-phase scattering.
 Increasing target-substrate distance also increases scattering.
 
+SIMULATOR CONSTRAINTS:
+- O2 and N2 reactive gas are capped at 40% maximum in SputterOne — never suggest values above 40%
+- When O2/N2 is already at 40% and θt > 50%, the target is in the poisoned regime at maximum reactive gas — do NOT suggest increasing O2/N2 further; instead tell the student they are at the simulator limit and advise adjusting power or pressure, or confirm they are already in the oxide/nitride deposition regime
+- When θt > 50%, do not recommend increasing reactive gas — this will collapse the deposition rate further; instead recommend reducing O2/N2 slightly to find the stable transition boundary or maintaining current conditions if oxide film is the goal
+
 6. REACTIVE SPUTTERING — O2:
 
 Increasing O2 moves the process through three regimes:
