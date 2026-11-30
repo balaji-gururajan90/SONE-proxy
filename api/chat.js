@@ -52,6 +52,11 @@ export default async function handler(req, res) {
                        ? Math.max(0, Math.min(1, Number(s.transportRatio))) : null;
     const processStatus  = ['STANDBY','RUNNING','PAUSED'].includes(s.processStatus)
                        ? s.processStatus : 'STANDBY';
+    const simRate = Number.isFinite(Number(s.simRate)) ? Number(s.simRate).toFixed(4) : null;
+    const physRate = Number.isFinite(Number(s.physRate)) ? Number(s.physRate).toFixed(4) : null;
+    const maxYield = Number.isFinite(Number(s.maxYield)) ? Number(s.maxYield).toFixed(3) : null;
+    const avgRate = Number.isFinite(Number(s.avgRate)) ? Number(s.avgRate).toFixed(4) : null;
+    const centerThickness = Number.isFinite(Number(s.centerThickness)) ? Number(s.centerThickness).toFixed(2) : null;
     const isRunning = s.isRunning === true;
 
     // filmComposition: validate keys as known materials, values as 0–1 numbers
