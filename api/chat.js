@@ -89,16 +89,17 @@ RESPONSE STYLE RULES:
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-      model: 'openai/gpt-oss-20b',
+        model: 'openai/gpt-oss-20b',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message || 'hello' }
         ],
         max_tokens: 400,
-        temperature: 0.3
+        temperature: 0.3,
+        reasoning_effort: 'none'
       })
     });
-      const data = await groqResponse.json();
+    const data = await groqResponse.json();
     if (data.error) {
       const msg = data.error.code === 'rate_limit_exceeded'
         ? 'SONE is busy — please wait a moment and try again.'
