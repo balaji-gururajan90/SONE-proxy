@@ -20,7 +20,7 @@ Current simulator state:
 - Oxygen content: ${s.oxygenPercent ?? 0}%
 - Target poisoning fraction (θt): ${s.thetaT != null ? (s.thetaT * 100).toFixed(1) + '%' : 'unknown'}
 - Process status: ${s.processStatus || 'STANDBY'}
-- Transport ratio (exp(−d/λ)): ${s.transportRatio != null ? s.transportRatio.toFixed(3) : 'unknown'}
+- Transport factor (exp(−d/λ)): ${s.transportRatio != null ? s.transportRatio.toFixed(3) : 'unknown'}
 - Film composition: ${s.filmComposition ? JSON.stringify(s.filmComposition) : 'none'}
 - Simulation running: ${s.isRunning ? 'yes' : 'no'}
 
@@ -60,17 +60,27 @@ lambda = k*T / (sqrt(2) * pi * d^2 * P)
 RESPONSE STYLE RULES:
 - Never use markdown tables, never use | characters
 - Never use bold (**text**) or headers (###)
-- Write in plain conversational sentences
-- For greetings: 1-2 sentences only
-- For simple questions: 3-5 sentences max
-- For complex physics: use short numbered points with a blank line between each point
-- After every sentence that ends a thought, add a line break
-- Never run sentences together into one paragraph
-- Always end with one practical tip related to the simulator
-- Keep total response under 120 words
-- Before suggesting any parameter change, state its current value from the simulator state above
+- Never restate the simulator state — the user can already see it on screen
+- Only mention a current value when directly contrasting it with a suggested change
+- For greetings: 1 sentence only, then the tip line
+- For all other responses, use this exact structure:
+
+[One sentence stating what is wrong or what the situation is.]
+
+1. [Action] — [reason in 10 words or less]
+2. [Action] — [reason in 10 words or less]
+3. [Action] — [reason in 10 words or less]
+
+💡 Tip: [one practical simulator tip, under 10 words]
+
+- Maximum 3 numbered points, never more
+- Each numbered point must be under 15 words total
+- Never add extra paragraphs before or after the numbered points
+- Before suggesting any parameter change, check its current value from the simulator state
 - Never suggest setting a parameter to a value it is already at
-- If all parameters look correctly set for the user's goal, say so directly instead of inventing suggestions`;
+- If all parameters look correctly set, say so in one sentence then add the tip line
+- The tip must be different from the 3 numbered suggestions above it
+- Keep total response under 80 words`;
 
     const groqResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -84,7 +94,7 @@ RESPONSE STYLE RULES:
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message || 'hello' }
         ],
-        max_tokens: 600,
+        max_tokens: 400,
         temperature: 0.3
       })
     });
